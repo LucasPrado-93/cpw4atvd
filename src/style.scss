@@ -1,0 +1,280 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+.app {
+  min-height: 100vh;
+  width: 100vw;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 40px;
+}
+
+.claro {
+  background: #fcfcf8;
+  color: #0f172a;
+
+  .container {
+    background: #fcfcf8;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid #ddd;
+  }
+  .input-tarefa {
+    background: white;
+    color: rgb(16, 15, 15);
+    border: 1px solid rgb(53, 51, 51);
+  }
+}
+
+.escuro {
+  background: #0f172a;
+  color: #e5e7eb;
+
+  .container {
+    background: #0f172a;
+  }
+
+  .card {
+    background: #1f2937;
+    border: 1px solid #374151;
+  }
+
+  .input-tarefa {
+    background: #1f2937;
+    color: white;
+    border: 1px solid #374151;
+  }
+}
+
+.area-input {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.input-tarefa {
+  padding: 10px;
+  border-radius: 6px;
+  flex: 1;
+  font-size: 14px;
+}
+
+.botao-tema {
+  margin: 20px 0;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.botao-adicionar {
+  background: #2553eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.botao-remover {
+  background: #a10606;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px;
+  margin-top: 12px;
+  border-radius: 8px;
+  gap: 12px;
+}
+
+.card-left {
+  flex: 1;
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.card-texto {
+  margin: 0;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.input-container {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  align-items: center;
+}
+
+.botao-visualizar {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.botao-visualizar:hover {
+  background: #4f46e5;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 90%;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  color: #0f172a;
+}
+
+.modal-body {
+  padding: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.modal-body p {
+  margin: 0;
+  color: #374151;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.modal-footer {
+  padding: 20px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.botao-fechar-modal {
+  background: #6b7280;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.botao-fechar-modal:hover {
+  background: #4b5563;
+}
+
+.escuro {
+  .modal-content {
+    background: #1f2937;
+  }
+
+  .modal-header {
+    border-bottom-color: #374151;
+  }
+
+  .modal-header h2 {
+    color: #f3f4f6;
+  }
+
+  .modal-close {
+    color: #9ca3af;
+  }
+
+  .modal-close:hover {
+    color: #f3f4f6;
+  }
+
+  .modal-body p {
+    color: #d1d5db;
+  }
+
+  .modal-footer {
+    border-top-color: #374151;
+  }
+}
